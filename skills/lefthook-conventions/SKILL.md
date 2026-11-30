@@ -1,6 +1,6 @@
 ---
 name: lefthook-conventions
-description: Lefthook (lefthook.dev) git hook manager configuration — hook-level and job-level options, what piped/parallel/fail_on_changes actually do, and this repo's stage_fixed preference. TRIGGER - editing/reviewing a lefthook.yaml (or lefthook.yml/.lefthook.yaml) file, or discussing Lefthook hooks, jobs, or pre-commit tooling built on Lefthook.
+description: Lefthook (lefthook.dev) git hook manager configuration and manual runs — hook-level and job-level options, what piped/parallel/fail_on_changes actually do, this repo's stage_fixed preference, and why a manual hook run can pass without running anything. TRIGGER - editing/reviewing a lefthook.yaml (or lefthook.yml/.lefthook.yaml) file, running `lefthook run`, or discussing Lefthook hooks, jobs, or pre-commit tooling built on Lefthook.
 ---
 
 When writing or changing a value in the file, also follow `yaml-conventions`.
@@ -20,6 +20,10 @@ When writing or changing a value in the file, also follow `yaml-conventions`.
 - `script` — an external script file instead, paired with `runner:` to pick the interpreter.
 - `glob` / `root` / `exclude` — scope which files the job's command sees.
 - `stage_fixed` — re-stages files the job modified. Works only for `pre-commit` hooks.
+
+## Running a Hook Manually
+
+`lefthook run pre-commit` outside a commit skips every job when nothing is staged, including jobs that don't use the staged file list (e.g. `cargo check`), and still exits successfully. Pass `--all-files` to run every job on the whole repository, e.g. when checking a repo after changing it.
 
 ## Conventions
 
