@@ -49,6 +49,8 @@ Why: this is a fact-check, not a propagation step. A grandparent may have tried 
 
 A child cannot update its parent directly. File a GitHub issue on the immediate parent repo — background and rationale first, per `github-writing-conventions` — laying out what's wrong with the current norm and what should replace it. Whether it gets adopted, in the parent and onward through the graph, is up to whoever handles that issue.
 
+The child can implement the change before or after that issue is raised, and neither order is always right: going first in the child lands the change where it was found and gives the parent a working example, while going first in the parent lets it flow down like any other change. Once a challenge survives the outward check, ask the user which comes first instead of assuming either.
+
 ## Accessing Related Repos
 
 There's no fixed convention for how related repos are reachable, local clone versus `gh`/GitHub API — ask the user when it isn't already established for the task.
