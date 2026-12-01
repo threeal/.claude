@@ -35,4 +35,4 @@ Draft each issue in chat for review, and open it only once approved. Then implem
 
 ## Finishing
 
-Pull both repos and diff everything again. Report the sync as done only when every remaining difference is either deliberate to the child (its own application code, CI tests, README, and similar) or a dependency version.
+Pull both repos and diff everything again. Report the sync as done only when every remaining difference is deliberate to the child (its own application code, CI tests, README, and similar), a dependency version, or a challenge the child implemented ahead of its parent, still open there.
