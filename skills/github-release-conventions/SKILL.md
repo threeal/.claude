@@ -1,6 +1,6 @@
 ---
 name: github-release-conventions
-description: Conventions for GitHub releases — whether a change warrants one, the linked Announcements discussion, title, tag, and release notes format. TRIGGER - deciding whether a change warrants a release, about to run `gh release create` or `gh release edit`, or otherwise create or publish a GitHub release.
+description: Conventions for GitHub releases — whether a change warrants one, creating it as a draft, title, tag, and release notes format. TRIGGER - deciding whether a change warrants a release, about to push a release tag, run `gh release create` or `gh release edit`, or otherwise create or publish a GitHub release.
 ---
 
 ## Deciding Whether to Release
@@ -16,16 +16,24 @@ Why: a release with nothing new for its users only adds noise to a version histo
 Before recommending a release, check every dependency and tool against its latest version, looked up as `dependency-conventions` describes — `pnpm outdated` or the ecosystem's equivalent, the GitHub Actions in workflows, the Node.js version, and the `packageManager` field — and list whatever is behind alongside the recommendation, so the user can update or skip each one first.
 Why: skipping an update for a release is the user's call, but only once they know it's outstanding, and Dependabot's open PRs can't tell them: they lag behind new releases and never cover what Dependabot can't bump, like Node.js and pnpm.
 
-## Discussion
+## Creating the Release
 
-Create every release with `--discussion-category Announcements`, so the release creates its own Announcements discussion, titled after it and linked from it:
+Leave every release as a draft, and let the user publish it.
+Why: publishing is the user's sign-off, like merging a PR — a published release can't be fixed once releases are immutable, and publishing can start workflows such as one publishing a package.
+
+Set only the title and release notes; anything else on the release is left to the user when they publish it.
+
+When the repo has a workflow that creates a draft release on a tag push, push the signed tag, wait for that workflow to create the draft, then fill it in, replacing its generated notes:
 
 ```
-gh release create v1.2.3 --verify-tag --title "Version 1.2.3" --discussion-category Announcements --notes-file notes.md
+gh release edit v1.2.3 --title "Version 1.2.3" --notes-file notes.md
 ```
 
-When a release was already published without one, fix it with `gh release edit v1.2.3 --discussion-category Announcements`, never by opening a discussion manually.
-Why: a manually opened discussion isn't linked to the release, so it doesn't show up on the release page, and its title and body have to be copied over instead of coming from the release.
+Otherwise, create the draft directly:
+
+```
+gh release create v1.2.3 --verify-tag --draft --title "Version 1.2.3" --notes-file notes.md
+```
 
 ## Title and Tag
 
