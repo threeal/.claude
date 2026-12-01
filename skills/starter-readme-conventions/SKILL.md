@@ -1,6 +1,6 @@
 ---
 name: starter-readme-conventions
-description: What a starter template's README should and shouldn't explain — assumed reader knowledge, what tooling already catches, opt-outs, and the Customizing section. TRIGGER - about to write, edit, or trim the README.md of `threeal/project-starter` or a `*-starter` repo derived from it, or review what one covers.
+description: What a starter template's README should and shouldn't explain — assumed reader knowledge, what tooling already catches, opt-outs, and the "Make the template yours" step. TRIGGER - about to write, edit, or trim the README.md of `threeal/project-starter` or a `*-starter` repo derived from it, or review what one covers.
 ---
 
 This is on top of `prose-conventions`'s general rules for writing and editing prose; what follows is about what to include, not how to word it.
@@ -19,9 +19,11 @@ Why: the reader can't recover from an error that never names the fix, and can't 
 An exclusion list — coverage, lint, or similar — is for what the user chooses to leave out. Say what it's for, never tell users to add each new file or package to it.
 Why: instructing additions by default steers users away from checking code they might want covered.
 
-## The Customizing Section
+## The "Make the Template Yours" Step
 
-List only what someone starting a project from this template is meant to change, judged against this template's own stack: one short item per file or directory to replace, plus one sentence for optional removals (like an example CLI). No checklist of every line that names a placeholder.
+The "Make the template yours" step under Starting a Project lists only what someone starting a project from this template is meant to change, judged against this template's own stack: one short item per file or directory to replace, plus one sentence for optional removals (like an example CLI). No checklist of every line that names a placeholder.
+
+Order the items as a new project gets to them, not alphabetically: the manifest before the source, and the README and license last.
 
 Optional variations the template leaves out on purpose, like adding a platform, are explained here too; `starter-conventions` covers which variations stay out of the template.
 
