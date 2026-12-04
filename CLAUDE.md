@@ -10,8 +10,9 @@ Why: every change is reviewed by the user before it's committed.
 Never run `git add` when asked to commit.
 Why: the user may have already staged a specific subset of files, and whatever is left unstaged at commit time is intentional.
 
-Never modify any file's staging status (`git add`, `git restore --staged`, `git reset`) unless explicitly allowed or asked.
+Never modify any file's staging status (`git add`, `git restore --staged`, `git reset`, `git rm`, `git mv`) unless explicitly allowed or asked.
 Why: staged files mark a deliberate checkpoint of what the user has reviewed and agreed to.
+Delete or rename a tracked file with plain `rm` or `mv`, which leave the change unstaged.
 If a task seems to require a staging change, that's a sign the task or approach is wrong — stop and flag it instead of touching staging to make it work.
 
 Creating a PR is fine, but never merge one — not `gh pr merge`, not any API call that merges — even when explicitly told to.
