@@ -16,6 +16,11 @@ Why: a release with nothing new for its users only adds noise to a version histo
 Before recommending a release, check every dependency and tool against its latest version, looked up as `dependency-conventions` describes — `pnpm outdated` or the ecosystem's equivalent, the GitHub Actions in workflows, the Node.js version, and the `packageManager` field — and list whatever is behind alongside the recommendation, so the user can update or skip each one first.
 Why: skipping an update for a release is the user's call, but only once they know it's outstanding, and Dependabot's open PRs can't tell them: they lag behind new releases and never cover what Dependabot can't bump, like Node.js and pnpm.
 
+Once the direct dependencies are current, refresh the lockfile with the package manager's in-range update — `pnpm update`, `cargo update`, or the ecosystem's equivalent — so transitive dependencies move to the newest versions their ranges allow without changing any declared range.
+Why: the check above covers only what's declared, and Dependabot bumps only direct dependencies, so a transitive one stays at whatever version was first locked until something depending on it is bumped.
+Wait until every direct bump, Dependabot's or manual, has merged; run before that, the update also raises the direct dependencies' ranges in the manifest, overlapping PRs Dependabot is about to open.
+Open the refresh straight as a PR titled "Refresh the lockfile", without an issue first, on a branch named as `git-branch-conventions` describes for recurring work, and list in its body each transitive dependency whose version changed.
+
 ## Creating the Release
 
 Leave every release as a draft, and let the user publish it.

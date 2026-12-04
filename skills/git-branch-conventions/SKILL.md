@@ -26,4 +26,6 @@ Name a branch after the specific change it carries, like a short version of its 
 
 Why: the name outlives the branch, since a merged PR keeps showing `merged … from <branch>` and offers to restore it. A topic name fits later work too, and once reused, `gh pr list --head <branch>` returns unrelated PRs and restoring the old branch collides with the new one.
 
+Work that carries the same change every time it recurs, such as refreshing the lockfile before each release, still needs a name no earlier run used, so add a short random suffix, such as 8 hex characters from `openssl rand -hex 4`: `refresh-lockfile-3f2b9c1e`. Its PR title can stay the same each time.
+
 Don't check whether the name is already taken; a name scoped to one change is unlikely to be reused for another.
