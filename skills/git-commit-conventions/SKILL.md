@@ -1,6 +1,6 @@
 ---
 name: git-commit-conventions
-description: Signing, message content, and casing for git commits. TRIGGER - about to run `git commit` or write a commit message.
+description: Signing, message content, and casing for git commits. TRIGGER - about to run `git commit` or `git rebase`, or write a commit message.
 ---
 
 ## Signing
@@ -12,6 +12,14 @@ git -c gpg.program=$HOME/.claude/gpg-no-prompt commit -sS -m "message"
 ```
 
 Why: the wrapper signs in batch/loopback mode, so a locked key fails fast instead of hanging on an interactive pinentry prompt.
+
+A rebase rewrites commits and drops their GPG signatures unless told to sign, so rebase through the same wrapper with `-S`:
+
+```
+git -c gpg.program=$HOME/.claude/gpg-no-prompt rebase -S <base>
+```
+
+The DCO sign-off lives in the commit message, so a rebase keeps it without `--signoff`.
 
 When it fails with `error: gpg failed to sign the data`, the key is locked. Ask the user to unlock it themselves with the command for their shell, then wait for their confirmation before retrying. Don't retry in a loop.
 
