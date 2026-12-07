@@ -1,6 +1,6 @@
 ---
 name: npm-facts
-description: Facts about how npm treats a package's `package.json` that are easy to assume wrong, such as which metadata fields it fills in on publish, and how to check them. TRIGGER - editing or reviewing a `package.json`'s metadata fields (`name`, `description`, `homepage`, `bugs`, `repository`, `license`, `author`, `keywords`, and similar), or deciding which of them a package needs.
+description: Facts about how npm treats a package's `package.json` that are easy to assume wrong, such as which metadata fields it fills in on publish, and how to check them. TRIGGER - editing or reviewing a `package.json`'s metadata fields (`name`, `version`, `description`, `homepage`, `bugs`, `repository`, `license`, `author`, `keywords`, and similar), or deciding which of them a package needs, or setting up how a Node.js package's releases are versioned or tagged.
 ---
 
 ## `homepage` and `bugs` Aren't Derived From `repository`
@@ -16,3 +16,9 @@ gh api repos/npm/package-json/contents/lib/normalize.js --jq .content | base64 -
 ```
 
 No match means npm still leaves both fields as written.
+
+## `version` Does Nothing in a Private Package
+
+npm reads `version` only to publish or pack a package, so in a `"private": true` package, such as an app, it's an optional field bumped by hand that nothing uses. Leave it out there, and don't carry over a published package's release flow that keeps it in step with the release tag, like a Release workflow checking the tag against it.
+
+The exception is a workspace package that another workspace depends on by a version range, where npm matches that range against `version`.
