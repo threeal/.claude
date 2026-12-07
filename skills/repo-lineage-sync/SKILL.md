@@ -19,7 +19,7 @@ Port one change at a time, and move to the next only once it's merged, until the
 Pick the next change by what it actually depends on in the child:
 
 - Treat the parent's order as a starting guess, not proof. Check prerequisites against the child's real state — e.g. `pnpm why` for what pulls a package in — rather than reasoning about what probably does.
-- Put a change that another change makes necessary into the same PR, such as cleanup left unused by an upgrade.
+- Scope each PR by `github-writing-conventions`'s single-objective rule, even when the parent bundled several changes into one: a change the port can't land without stays in its PR, while cleanup an upgrade leaves unused becomes a follow-up.
 - Skip the parent's intermediate steps when only the end state matters, such as going straight from tsup to Rolldown without the parent's tsdown step.
 
 Before porting, judge whether the parent's pattern actually fits the child. If it doesn't, say why and suggest what to do instead. For a change to a starter README's "Make the template yours" step, judge each entry by `starter-readme-conventions` rather than copying it.
