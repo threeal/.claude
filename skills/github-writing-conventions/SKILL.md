@@ -1,6 +1,6 @@
 ---
 name: github-writing-conventions
-description: Conventions for GitHub-facing text — issue and PR narration, screenshots, title casing, cross-repo references, repo descriptions, and repo topics. TRIGGER - about to run `gh issue create`, `gh pr create`, `gh repo edit --description`, `gh repo edit --add-topic`, `gh repo edit --remove-topic`, or otherwise write an issue/PR body, a repo's About description or topics, or a comment referencing another repo's issue/PR.
+description: Conventions for GitHub-facing text — issue and PR scope and narration, screenshots, title casing, cross-repo references, repo descriptions, and repo topics. TRIGGER - about to run `gh issue create`, `gh pr create`, `gh repo edit --description`, `gh repo edit --add-topic`, `gh repo edit --remove-topic`, or otherwise write an issue/PR body, a repo's About description or topics, or a comment referencing another repo's issue/PR.
 ---
 
 This is on top of `prose-conventions`'s general rules for writing and editing prose.
@@ -35,6 +35,15 @@ When an issue or PR comes from work under `repo-lineage-uniformity` or `repo-lin
 Why: that process lives in Claude's skills, so a public reader doesn't know it and gains nothing from it.
 
 Linking a related issue or PR in another repo, such as the one where the change started, is still fine.
+
+## Scope
+
+Keep an issue or PR to a single objective. Before drafting one, separate what it's for from what came up along the way, and split out every piece that could land on its own, even one the objective depends on: a prerequisite lands first as its own change, and a follow-up lands after. Keep only what can't stand apart from the objective.
+Why: each folded-in change makes the issue or PR harder to review, mixes separate reasoning into one description, and ties unrelated changes to one merge.
+
+Touching the same files or coming up at the same time doesn't make a change part of the objective. A runner image bump or a step reordering in the jobs a workflow restructure touches could each land without the restructure, so each is its own issue or PR.
+
+Suggest each split-out piece as its own issue or PR, saying whether it should land before or after the objective.
 
 ## Issues
 
