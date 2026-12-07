@@ -3,6 +3,7 @@
 !.github/**
 !skills/
 !skills/**
+skills/synced/
 !.gitignore
 !CLAUDE.md
 !dprint.json
