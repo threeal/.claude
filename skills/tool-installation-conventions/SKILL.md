@@ -1,6 +1,6 @@
 ---
 name: tool-installation-conventions
-description: Approved install commands for CLI tools per platform, and how to install one mid-task without blocking it. TRIGGER - a command fails with "command not found", or a task needs a CLI tool that isn't installed (e.g. brew, cargo, cargo-tarpaulin, dprint, ffmpeg, gh, go, golangci-lint, gradle, java, lefthook, node, pnpm, poetry, rustc, rustup, sdk, swift, uv, winget, xcodebuild).
+description: Approved install commands for CLI tools per platform, and how to install one mid-task without blocking it. TRIGGER - a command fails with "command not found", or a task needs a CLI tool that isn't installed (e.g. brew, cargo, cargo-tarpaulin, dprint, ffmpeg, gh, go, golangci-lint, gradle, java, lefthook, node, pnpm, poetry, rustc, rustup, sdk, swift, tuist, uv, winget, xcodebuild).
 ---
 
 ## Installing a Listed Tool
@@ -249,6 +249,15 @@ SDKMAN! only hooks into bash and zsh, so fish finds its tools only when it runs 
 
 macOS arm64, which comes with Xcode; install it if it's missing.
 The Command Line Tools also ship `swift`, but Swift Testing won't run without full Xcode.
+
+### Tuist
+
+macOS arm64, which requires Homebrew and Xcode; install them first if they're missing too.
+Homebrew publishes Tuist only as a cask, which `brew install` falls back to, putting it in `/opt/homebrew/bin`, already on the PATH from Homebrew's own setup:
+
+```sh
+brew install tuist
+```
 
 ### uv
 
