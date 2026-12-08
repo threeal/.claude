@@ -8,6 +8,12 @@ Repos under https://github.com/threeal aren't standalone — each can derive fro
 ## The Known Graph
 
 ```
+action-starter -> setup-lefthook-action
+action-starter -> setup-pnpm-action
+nodejs-starter -> action-starter
+nodejs-starter -> ghakit
+nodejs-starter -> letttest
+nodejs-starter -> react-starter
 project-starter -> .claude
 project-starter -> composite-action-starter
 project-starter -> go-starter
@@ -17,12 +23,6 @@ project-starter -> python-starter
 project-starter -> rust-starter
 project-starter -> swift-starter
 project-starter -> threeal
-nodejs-starter -> action-starter
-nodejs-starter -> ghakit
-nodejs-starter -> letttest
-nodejs-starter -> react-starter
-action-starter -> setup-lefthook-action
-action-starter -> setup-pnpm-action
 react-starter -> greenwall
 ```
 
