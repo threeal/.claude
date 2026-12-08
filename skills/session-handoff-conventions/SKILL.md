@@ -1,6 +1,6 @@
 ---
 name: session-handoff-conventions
-description: Where and how to save a session's unfinished work so another session, machine, or Claude account can continue it, and how to resume and clean up that save. TRIGGER - the user says they're leaving, closing, or stepping away from the session, asks to save, checkpoint, resume, continue, or hand off a session's context or work, or points at a session gist.
+description: Where and how to save a session's unfinished work so another session, machine, or Claude account can continue it, and how to resume and clean up that save. TRIGGER - the user asks to save, checkpoint, or hand off a session's context or work, asks to resume or continue work from a save, points at a session gist, or carries on with work after it was saved.
 ---
 
 ## Where a Save Goes
@@ -17,9 +17,9 @@ A secret gist is unlisted, not private: anyone with its URL can read it, so neve
 
 ## Saving
 
-Save only when the user is about to leave the session or asks for a save, never on your own initiative.
+Save only when the user asks for a save. Never save or offer to save on your own initiative, even when the user seems about to leave.
 
-A save is a checkpoint, not a live log. After resuming from a gist, never update it or suggest updating it while the work goes on; the next save, when the user leaves again, replaces that work's file.
+A save is a checkpoint, not a live log. Once work continues after a save, whether a new session resumed from the gist or the same session carries on, never update it or suggest updating it, even to record progress like newly opened issues; only the user's next request for a save replaces that work's file.
 
 A save holds what a fresh session with no memory of this one needs to continue:
 
