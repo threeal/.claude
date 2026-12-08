@@ -24,6 +24,7 @@ project-starter -> rust-starter
 project-starter -> swift-starter
 project-starter -> threeal
 react-starter -> greenwall
+swift-starter -> swiftui-starter
 ```
 
 This list is deliberately incomplete, and extending it is a separate task from this skill's job — don't deduce a repo's position by exploring the user's account. In a repo under `github.com/threeal` that isn't listed, ask whether it belongs and where, or whether it simply isn't part of this system; if it isn't, none of the rest applies.
