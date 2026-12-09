@@ -19,6 +19,8 @@ Port one change at a time, and move to the next only once it's merged, until the
 Pick the next change by what it actually depends on in the child:
 
 - Treat the parent's order as a starting guess, not proof. Check prerequisites against the child's real state — e.g. `pnpm why` for what pulls a package in — rather than reasoning about what probably does.
+- Among changes that don't depend on each other, prefer the ones that are easiest to merge and that shrink or simplify what later steps have to touch, such as removing a file later changes would otherwise have to keep in step, or adopting a convention later changes are written against.
+  Why: porting those first leaves every later PR less to think about and less to update, while the parent's order carries no such benefit.
 - Scope each PR by `github-writing-conventions`'s single-objective rule, even when the parent bundled several changes into one: a change the port can't land without stays in its PR, while cleanup an upgrade leaves unused becomes a follow-up.
 - Skip the parent's intermediate steps when only the end state matters, such as going straight from tsup to Rolldown without the parent's tsdown step.
 
