@@ -1,12 +1,12 @@
 {
-  "agentPushNotifEnabled": true,
-  "inputNeededNotifEnabled": true,
   "permissions": {
     "defaultMode": "auto"
   },
-  "theme": "dark",
-  "tui": "fullscreen",
   "enabledPlugins": {
     "rust-analyzer-lsp@claude-plugins-official": true
-  }
+  },
+  "tui": "fullscreen",
+  "theme": "dark",
+  "inputNeededNotifEnabled": true,
+  "agentPushNotifEnabled": true
 }
