@@ -23,7 +23,9 @@ project-starter -> python-starter
 project-starter -> rust-starter
 project-starter -> swift-starter
 project-starter -> threeal
+react-starter -> full-stack-starter (web/ only)
 react-starter -> greenwall
+rust-starter -> full-stack-starter
 swift-starter -> swiftui-starter
 ```
 
