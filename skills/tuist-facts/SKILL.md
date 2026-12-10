@@ -1,0 +1,26 @@
+---
+name: tuist-facts
+description: Tuist behaviors that fail silently or with an error pointing away from the fix, such as ignored Info.plist build settings, missing coverage data, and failing archives. TRIGGER - editing a `Project.swift`, `Tuist.swift`, or `Tuist/Package.swift`, running `tuist`, or running `xcodebuild` or `xccov` on a Tuist-generated project.
+---
+
+## Archive the App's Own Scheme
+
+`xcodebuild archive` on the generated `<Name>-Workspace` scheme also archives the test targets, whose `@testable import` fails in the Release configuration. The error points at the test code, not the scheme, so archive the app target's own scheme instead.
+
+## Enable Coverage Through `tuist test`
+
+`codeCoverageEnabled` in `automaticSchemesOptions` doesn't reach the `<Name>-Workspace` scheme that `tuist test` runs, so `xccov` just reports "No coverage data". Pass it through to xcodebuild instead:
+
+```
+tuist test -- -enableCodeCoverage YES
+```
+
+## Set Info.plist Keys on the Target
+
+Tuist writes the Info.plist itself, so `INFOPLIST_KEY_*` build settings are silently ignored. Set keys through `infoPlist: .extendingDefault(with:)` on the target instead. A key that didn't land shows up only indirectly, like `xcodebuild archive`'s "No App Category is set" warning persisting after setting `INFOPLIST_KEY_LSApplicationCategoryType`.
+
+## Disable the Generated Bundle Accessor
+
+`resourceSynthesizers: []` stops the synthesized resource accessors, but Tuist still generates `TuistBundle+<Name>.swift` into `Derived/` for any target with resources. Stopping that takes the project option `disableBundleAccessors: true`.
+
+Why it matters: `xccov` counts every compiled file, so the generated file shows up as uncovered code.
