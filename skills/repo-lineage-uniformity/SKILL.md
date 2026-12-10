@@ -17,6 +17,7 @@ nodejs-starter -> react-starter
 project-starter -> .claude
 project-starter -> composite-action-starter
 project-starter -> go-starter
+project-starter -> herdr-app-config
 project-starter -> kotlin-starter
 project-starter -> nodejs-starter
 project-starter -> python-starter
