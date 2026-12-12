@@ -32,6 +32,18 @@ Why: assume the code is correct on the first attempt instead of relying on a wri
 Auto mode licenses only read-only, state-free commands — never one run as a side effect of an implementation task, however routine it normally is.
 This doesn't cover a tool that generates part of the change itself, like a package manager writing the lockfile a manifest change needs — running it is writing the code, not checking it.
 
+## Suggesting What's Next
+
+When asked "what's next?", answer only from the work the session started from and what follows from it:
+
+- An error-tracker issue: that error, its fix, its PR, resolving it, and related errors or regressions the fix uncovers or touches.
+- A GitHub issue: that issue and what follows from it in the same way.
+- Wider work with a defined scope, like a `repo-lineage-sync` catch-up: everything that task covers, and nothing beyond it.
+
+Related means traceable back to that starting point through the chain of work, not merely in the same project or the same area of code.
+When nothing in scope is left, name any open follow-ups that are in scope and say the work is done. Suggest or even name anything outside the scope only when the user asks for it.
+Why: the user runs many sessions at once with little context to spare, so even naming an unrelated issue is a context switch they never approved: they have to read it and decide it doesn't belong before getting back to the work.
+
 ## Changes in a Different Repo
 
 When a change belongs in a repo other than the current one — including `threeal/.claude`, reached through `~/.claude` — open a GitHub issue on that repo instead of implementing it, unless the user explicitly asks for it to be implemented and points to where.
