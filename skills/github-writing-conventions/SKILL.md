@@ -76,7 +76,9 @@ Why: pointing at future work frames the PR as a step toward something else, impl
 
 Don't wrap the whole body in a lone `## Summary` header; write it as plain prose or bullets instead. Add section headers only when the body holds more than one distinct kind of content, such as a summary plus a test plan.
 
-Omit the test plan entirely unless a human has to verify something by hand — skip it when CI or a git hook already covers every relevant check, when the change has no runtime behavior to exercise, or when there's obviously nothing to test. Never include one just to say "N/A".
+Omit the test plan entirely unless a human has to verify something by hand — skip it when CI or a git hook already covers every relevant check, when the change has no runtime behavior to exercise, when the hands-on check was already done in the session, or when there's obviously nothing to test. Never include one just to say "N/A".
+Why: a test plan lists what a reviewer still has to do, so one describing a check that already passed reads as a to-do that isn't one.
+When a finished check is worth mentioning, such as a browser or real-server check run before opening the PR, say what was verified in a plain sentence of the description instead.
 
 ## Screenshots
 
