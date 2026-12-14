@@ -184,6 +184,14 @@ Install it, which puts it in `/opt/homebrew/bin`, already on the PATH from Homeb
 brew install lefthook
 ```
 
+Ubuntu arm64, from the Evil Martians apt repository, which installs it at `/usr/bin/lefthook`, already on the PATH.
+Both steps need `sudo`, so give the user them to run, one at a time:
+
+```sh
+curl -1sLf 'https://dl.cloudsmith.io/public/evilmartians/lefthook/setup.deb.sh' | sudo -E bash
+sudo apt install lefthook
+```
+
 ### Node
 
 Requires pnpm; install it first if it's missing too.
