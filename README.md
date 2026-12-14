@@ -7,11 +7,10 @@ Personal [Claude Code](https://claude.ai/code) configuration — settings, instr
 To apply this configuration to an existing `.claude` directory:
 
 ```sh
-cd ~/.claude
-git init
-git remote add origin git@github.com:threeal/.claude.git
-git fetch
-git checkout -fB main origin/main
+git -C ~/.claude init
+git -C ~/.claude remote add origin git@github.com:threeal/.claude.git
+git -C ~/.claude fetch
+git -C ~/.claude checkout -fB main origin/main
 ```
 
 > The `-fB` flags force the checkout and reset the branch to track `origin/main`, so existing files in the directory are overwritten by the repository contents.
