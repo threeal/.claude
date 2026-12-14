@@ -57,7 +57,7 @@ cargo install cargo-tarpaulin
 
 ### dprint
 
-macOS arm64 and Ubuntu x64:
+macOS arm64, Ubuntu x64, and Ubuntu arm64:
 
 ```sh
 curl -fsSL https://dprint.dev/install.sh | sh
@@ -85,7 +85,7 @@ brew install gh
 
 Then give the user `gh auth login` to run.
 
-Ubuntu x64, from GitHub's apt repository. Prepare its keyring and source file in the scratchpad yourself:
+Ubuntu x64 and arm64, from GitHub's apt repository. Prepare its keyring and source file in the scratchpad yourself:
 
 ```sh
 wget -nv -O githubcli-archive-keyring.gpg https://cli.github.com/packages/githubcli-archive-keyring.gpg
