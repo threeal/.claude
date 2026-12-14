@@ -1,6 +1,6 @@
 ---
 name: github-writing-conventions
-description: Conventions for GitHub-facing text — issue and PR scope and narration, screenshots, title casing, cross-repo references, repo descriptions, and repo topics. TRIGGER - about to run `gh issue create`, `gh pr create`, `gh repo edit --description`, `gh repo edit --add-topic`, `gh repo edit --remove-topic`, or otherwise write an issue/PR body, a repo's About description or topics, or a comment referencing another repo's issue/PR.
+description: Conventions for GitHub-facing text — issue and PR scope and narration, screenshots, title casing, cross-repo references, repo descriptions, and repo topics. TRIGGER - about to run `gh issue create`, `gh issue edit`, `gh pr create`, `gh repo edit --description`, `gh repo edit --add-topic`, `gh repo edit --remove-topic`, or otherwise write an issue/PR body, a repo's About description or topics, or a comment referencing another repo's issue/PR, or the plan for an open issue changes from what it describes.
 ---
 
 This is on top of `prose-conventions`'s general rules for writing and editing prose.
@@ -57,6 +57,9 @@ Why: the implementing session starts with only the issue, so context left out ha
 
 Prose is the default shape for that narrative, since most issues are one coherent problem description rather than a set of disjoint facts. Use a bullet list, code block, table, or section header wherever it separates genuinely distinct content more clearly than prose would — ordered steps, a short ranking, a before/after comparison, a snippet. The bar is whether the structure earns its place.
 
+Once an issue is open, leave its body as filed, and don't suggest editing it when the plan changes during the work, such as after a review turns up something the issue missed. The change goes in the PR description, as Pull Requests below describes.
+Why: the issue is the record of what was known when it was filed, and the PR is where a change of plan gets explained, so a reviewer reads one against the other.
+
 ## Pull Requests
 
 Always write a meaningful description; never open a PR with an empty or near-empty body.
@@ -68,8 +71,8 @@ Why: only the session's owner can open that link, so it gives a public reader no
 When the PR closes an issue, open with a closing keyword and reference (e.g. `Closes #44`), then don't restate that issue's background — a brief nod is enough, and the rest of the body goes to the changes actually made.
 Why: the keyword both closes the issue on merge and puts the full reasoning one click away.
 
-When the change differs from what its issue described — extra scope, a smaller change, or a different approach — say in the PR description what changed from the plan, why, and how the PR does it instead, and leave the issue as filed.
-Why: a reviewer reads the PR against its issue, and a difference with no explanation looks like a mistake. The PR is where the plan change gets recorded, so the issue stays an accurate record of what was known when it was filed.
+When the change differs from what its issue described — extra scope, a smaller change, or a different approach — say in the PR description what changed from the plan, why, and how the PR does it instead.
+Why: a reviewer reads the PR against its issue, and a difference with no explanation looks like a mistake.
 
 Justify a change by its own merit, and leave out follow-up work it enables but doesn't include.
 Why: pointing at future work frames the PR as a step toward something else, implying it needs that reason to be merged — which weakens a self-justifying change like a version bump whose own reason is already enough.
