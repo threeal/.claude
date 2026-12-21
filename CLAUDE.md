@@ -32,6 +32,17 @@ Why: assume the code is correct on the first attempt instead of relying on a wri
 Auto mode licenses only read-only, state-free commands — never one run as a side effect of an implementation task, however routine it normally is.
 This doesn't cover a tool that generates part of the change itself, like a package manager writing the lockfile a manifest change needs — running it is writing the code, not checking it.
 
+## Hands-On Checks Before a PR
+
+Before a PR is opened for a change, tell the user whether its hands-on checking is settled, as the thing left to settle rather than something run right after implementing:
+
+- Leave whatever CI covers — builds, unit and UI tests, linters, coverage — to CI instead of running it beforehand.
+- For what CI can't cover, propose the checks instead of listing them for later, then help do them: run what Claude can itself, and ask the user only for what only they can do, like trying a flow on real hardware.
+- The user decides whether a proposed check can be skipped, and whether they want a test plan after all.
+
+Why: once a PR opens, what's left should be just its description of what it is and what was already checked, with CI double-checking before merge — not a list of manual steps the user still has to run.
+Running a check the user agreed to is the explicit ask Implementation Scope requires.
+
 ## Suggesting What's Next
 
 When asked "what's next?", answer only from the work the session started from and what follows from it:
