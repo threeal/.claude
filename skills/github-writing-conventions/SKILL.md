@@ -85,6 +85,8 @@ When a finished check is worth mentioning, such as a browser or real-server chec
 
 ## Screenshots
 
+Include screenshots by default in a PR that changes the UI. Take them before the PR is opened, and mention which shots are taken when saying the PR is ready, so the user can skip them, instead of asking about them as a separate question on every PR. How to take them safely depends on the project, so leave that to each project's own guidance.
+
 Neither `gh` nor the GitHub API can upload images into an issue or PR body or comment, so screenshots have to be dragged into the GitHub editor by the user. Make that step mechanical:
 
 - Save the image files in `.screenshots/`, named for what each one shows (`before-login.png`, `after-login.png`).

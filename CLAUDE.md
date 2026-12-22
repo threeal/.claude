@@ -38,6 +38,7 @@ Before a PR is opened for a change, tell the user whether its hands-on checking 
 
 - Leave whatever CI covers — builds, unit and UI tests, linters, coverage — to CI instead of running it beforehand.
 - For what CI can't cover, propose the checks instead of listing them for later, then help do them: run what Claude can itself, and ask the user only for what only they can do, like trying a flow on real hardware.
+- For a change to the UI, take screenshots for the PR, as `github-writing-conventions` describes, and say which shots were taken.
 - The user decides whether a proposed check can be skipped, and whether they want a test plan after all.
 
 Why: once a PR opens, what's left should be just its description of what it is and what was already checked, with CI double-checking before merge — not a list of manual steps the user still has to run.
