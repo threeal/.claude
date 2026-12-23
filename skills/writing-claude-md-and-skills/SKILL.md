@@ -52,6 +52,14 @@ State it only when this repo or user diverges from that default, or when it's a 
 Restate a fact already declared canonically somewhere else — `package.json`, a config file, another skill — only when nearly every task in scope needs it and it rarely changes. Otherwise, point at the source instead.
 Why: a restated fact saves a lookup in every session but drifts out of sync whenever its source changes, so it pays off only when the lookup is near-universal and the drift rare. A repo's purpose clears that bar even though `package.json`'s description also states it; its dependency versions or script list don't.
 
+Decide how strict each rule should be, and word it to match:
+
+- A hard rule — never, always — where the failure must never happen.
+- A default with its room stated — prefer, usually, unless — where judgment should stay available.
+- Nothing written where the right behavior can't be decided yet.
+
+Why: without a rule, Claude picks whatever fits the situation, while with one it follows the text literally, so a rule drafted as absolute by default overreaches into cases it doesn't fit, like privacy handling mandated for every project when only some need it.
+
 State each remaining rule as a compact statement. Add one `Why:` line only when the rule requires judgment on a case the text doesn't explicitly enumerate — the rationale is what lets that judgment generalize to the new case; omit it for an arbitrary convention with no judgment call (e.g. commit message casing). Add a pair of examples side by side when a boundary is easier to see than to describe — correct vs. incorrect for what a rule says, bloated vs. compact for how it's written.
 
 Section headers are Title Case, and the `Why:` prefix is plain, not bold.
