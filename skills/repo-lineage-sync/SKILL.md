@@ -29,8 +29,8 @@ Before porting, judge whether the parent's pattern actually fits the child. If i
 Open an issue only when the parent had one for the change; otherwise go straight to a PR.
 
 - One child issue can cover several related parent issues, or one parent issue can be split across several.
-- When the parent's issue follows a change from further up the lineage, link the issue where the change started, not the parent's: copy the parent's issue, including that link, and change only repo-specific details, like the current version in a quoted field.
-  Why: the parent's issue usually adds little beyond a pointer to the ancestor's, so linking it only adds another click before the actual reasoning.
+- When the parent's issue follows a change from further up the lineage, link the closest issue whose reasoning fits the child. Usually that's the issue where the change started, not the parent's: copy the parent's issue, including that link, and change only repo-specific details, like the current version in a quoted field. When the parent's issue adapts the change with reasoning the child shares, such as an argument that only holds for actions, link the parent's issue instead, and keep the child's to what's specific to it.
+  Why: the link puts the reasoning the child relies on one click away. A parent's issue that's mostly a pointer to the ancestor's only adds a click before it, while one that adapts the change holds reasoning the child would otherwise have to restate, and still leads on to the ancestor's.
 - Where the parent's reasoning doesn't hold in the child — such as an argument that only makes sense for a template — write the child's own reasoning instead.
 - A version bump with no issue behind it, such as a runner image or tool version, gets a PR that links neither the parent's PR nor the ancestor's.
   Why: a bump stands on its own in each repo, like a Dependabot PR, so a link to where it started leads to no reasoning to follow.
