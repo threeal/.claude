@@ -15,6 +15,7 @@ nodejs-starter -> ghakit
 nodejs-starter -> letttest
 nodejs-starter -> react-starter
 project-starter -> .claude
+project-starter -> aoc-space
 project-starter -> composite-action-starter
 project-starter -> go-starter
 project-starter -> herdr-app-config
