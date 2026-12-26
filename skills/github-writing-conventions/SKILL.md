@@ -43,7 +43,11 @@ Why: each folded-in change makes the issue or PR harder to review, mixes separat
 
 Touching the same files or coming up at the same time doesn't make a change part of the objective. A runner image bump or a step reordering in the jobs a workflow restructure touches could each land without the restructure, so each is its own issue or PR.
 
-Suggest each split-out piece as its own issue or PR, saying whether it should land before or after the objective.
+Suggest each split-out piece as its own issue and PR, saying whether it should land before or after the objective.
+
+Give each PR exactly one issue that it closes, opened before the work starts. When work splits into several PRs, each gets its own issue; when the pieces all belong to one issue, they go in one PR instead. Small fixes and dependency bumps need no issue, and the user may allow a PR without one case by case.
+Why: an issue closed by several PRs is referenced by only one of them, so the rest land with no issue to read them against.
+Open the issues all up front or each right before its PR, whichever fits. When an existing issue is broader than the PR that closes it, the PR can still close it, or a narrower issue can replace it.
 
 ## Issues
 
