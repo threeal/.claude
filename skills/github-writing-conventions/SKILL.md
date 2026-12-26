@@ -1,6 +1,6 @@
 ---
 name: github-writing-conventions
-description: Conventions for GitHub-facing text — issue and PR scope and narration, screenshots, title casing, cross-repo references, repo descriptions, and repo topics. TRIGGER - about to run `gh issue create`, `gh issue edit`, `gh pr create`, `gh repo edit --description`, `gh repo edit --add-topic`, `gh repo edit --remove-topic`, or otherwise write an issue/PR body, a repo's About description or topics, or a comment referencing another repo's issue/PR, or the plan for an open issue changes from what it describes.
+description: Conventions for GitHub-facing text — issue and PR scope and narration, screenshots, title casing, cross-repo references, repo descriptions, and repo topics. TRIGGER - about to run `gh issue create`, `gh issue edit`, `gh pr create`, `gh repo edit --description`, `gh repo edit --add-topic`, `gh repo edit --remove-topic`, or otherwise write an issue/PR body, a repo's About description or topics, or a comment referencing another repo's issue/PR, or the plan for an open issue changes from what it describes or settles what it left open.
 ---
 
 This is on top of `prose-conventions`'s general rules for writing and editing prose.
@@ -59,6 +59,9 @@ Prose is the default shape for that narrative, since most issues are one coheren
 
 Once an issue is open, leave its body as filed, and don't suggest editing it when the plan changes during the work, such as after a review turns up something the issue missed. The change goes in the PR description, as Pull Requests below describes.
 Why: the issue is the record of what was known when it was filed, and the PR is where a change of plan gets explained, so a reviewer reads one against the other.
+
+Likewise, don't offer to comment on an issue to record a direction chosen during the session, such as an approach the issue left undecided; the PR that closes it explains the chosen approach. Comment only when no PR is coming to carry the decision, such as when the direction is settled but the implementation is put off.
+Why: a comment ahead of the PR only repeats its description, sends a notification, and leaves a second record that can drift from what the PR ends up doing.
 
 ## Pull Requests
 
