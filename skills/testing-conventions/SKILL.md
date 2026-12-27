@@ -7,6 +7,7 @@ description: Language-agnostic conventions for tests, such as which kind of test
 
 Load these alongside this skill when the tests match:
 
+- Tests for a SwiftUI or AppKit app on macOS: `macos-app-testing-facts`.
 - A Vitest test file: `vitest-conventions`.
 
 ## What Each Kind of Test Is For
