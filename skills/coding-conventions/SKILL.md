@@ -3,13 +3,13 @@ name: coding-conventions
 description: Language-agnostic conventions for writing code, such as deciding what a function, class, or module owns, what to name it, and where to decide a condition. TRIGGER - writing, editing, or refactoring code in any language.
 ---
 
-## Language-Specific Conventions
+## Related Conventions
 
 Load these alongside this skill when the code matches:
 
 - Node.js code, including a GitHub Action's `src/` or a CLI script: `nodejs-conventions`.
 - A JavaScript/TypeScript GitHub Action's source: `javascript-action-conventions`.
-- A Vitest test file: `vitest-conventions`.
+- Tests: `testing-conventions`.
 
 ## Scope
 
