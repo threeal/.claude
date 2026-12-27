@@ -1,6 +1,6 @@
 ---
 name: tuist-facts
-description: Tuist behaviors that fail silently or with an error pointing away from the fix, such as ignored Info.plist build settings, missing coverage data, and failing archives. TRIGGER - editing a `Project.swift`, `Tuist.swift`, or `Tuist/Package.swift`, running `tuist`, or running `xcodebuild` or `xccov` on a Tuist-generated project.
+description: Tuist behaviors that fail silently or with an error pointing away from the fix, such as ignored Info.plist build settings, missing or partial coverage data, and failing archives. TRIGGER - editing a `Project.swift`, `Tuist.swift`, or `Tuist/Package.swift`, running `tuist`, or running `xcodebuild` or `xccov` on a Tuist-generated project.
 ---
 
 ## Archive the App's Own Scheme
@@ -14,6 +14,10 @@ description: Tuist behaviors that fail silently or with an error pointing away f
 ```
 tuist test -- -enableCodeCoverage YES
 ```
+
+## Selective Testing Skips Unchanged Targets
+
+`tuist test` skips test targets it thinks haven't changed since their last successful run, and says so in only one line of its output. Coverage from such a run leaves out whatever the skipped targets cover, so changing only the UI tests can leave most of the framework reported as uncovered. Pass `--no-selective-testing` when the run's coverage is going to be read.
 
 ## Set Info.plist Keys on the Target
 

@@ -1,11 +1,19 @@
 ---
 name: test-coverage-conventions
-description: What a 100% test coverage threshold is for, and when a file may be excluded from test coverage and how. TRIGGER - about to configure test coverage (a threshold, an include/exclude list, a coverage tool like Vitest's coverage, pytest-cov, tarpaulin, go-test-coverage, or `xccov`), add or remove a coverage exclusion, set up tests in a repo, or add code to a file whose tests are held to a coverage threshold.
+description: What a 100% test coverage threshold is for, which runs to judge coverage from, and when a file may be excluded from test coverage and how. TRIGGER - about to read a coverage report or judge whether code is covered, configure test coverage (a threshold, an include/exclude list, a coverage tool like Vitest's coverage, pytest-cov, tarpaulin, go-test-coverage, or `xccov`), add or remove a coverage exclusion, set up tests in a repo, or add code to a file whose tests are held to a coverage threshold.
 ---
 
 ## What 100% Is For
 
 A 100% threshold exists to guard changes, not to certify that everything is tested. A file that has tests stays at 100%, so every new branch added to it comes with a test.
+
+## Judging From a Full Run
+
+Judge coverage only from a run of every test. A report from a partial run leaves out what the skipped tests cover, so read a shortfall there as a sign of the partial run, not of missing tests. A run is partial when:
+
+- it was narrowed to check a change, like `vitest run <file>` or xcodebuild's `-only-testing`;
+- a watch mode re-ran only what changed;
+- the tool skipped tests on its own, like `tuist test`'s selective testing (see `tuist-facts`).
 
 ## Exclusions
 
