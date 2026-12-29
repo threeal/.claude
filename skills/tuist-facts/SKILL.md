@@ -1,7 +1,11 @@
 ---
 name: tuist-facts
-description: Tuist behaviors that fail silently or with an error pointing away from the fix, such as ignored Info.plist build settings, missing or partial coverage data, and failing archives. TRIGGER - editing a `Project.swift`, `Tuist.swift`, or `Tuist/Package.swift`, running `tuist`, or running `xcodebuild` or `xccov` on a Tuist-generated project.
+description: Tuist behaviors that are easy to miss or that fail silently or with an error pointing away from the fix, such as launching an app with `tuist run`, ignored Info.plist build settings, missing or partial coverage data, and failing archives. TRIGGER - telling the user how to open or run a Tuist-generated app, editing a `Project.swift`, `Tuist.swift`, or `Tuist/Package.swift`, running `tuist`, or running `xcodebuild` or `xccov` on a Tuist-generated project.
 ---
+
+## Run an App With `tuist run`
+
+`tuist run <scheme>` builds the scheme and launches its app, for macOS apps as well as iOS ones on a simulator. It generates the Xcode project only when the workspace is missing, so pass `--generate` after a manifest change or after adding or removing source files; otherwise it builds from the outdated project.
 
 ## Archive the App's Own Scheme
 

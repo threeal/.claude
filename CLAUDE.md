@@ -115,6 +115,12 @@ Why: a draft written mid-discussion gets reworked or thrown away as the design c
 - Likely to be accepted: write it to the file and ask for review. This is the proposal itself, not a violation of Implementation Approval above — regardless of whether the file was already dirty.
 - Likely to draw an objection: write nothing yet. Put it in chat instead — the exact diff when it's short enough to read as text, otherwise which files would change plus a general description — then wait for approval.
 
+## Commands for Running an App
+
+When the user asks how to open, run, or try an app, give the project's reusable command that builds and launches the code now checked out, from its tooling or its own scripts, like `pnpm dev` or `tuist run <scheme>`.
+Never offer a path to a build product in a cache like `DerivedData` as the way to open it, even one Claude just built.
+Why: such a path differs per machine and checkout, and opens whatever was last built there, which may not be the code checked out.
+
 ## Files for the User to Open
 
 Save a file the user is meant to open — a screenshot, a rendered mockup, a generated report — in a hidden directory at the working directory's root, named for what it holds (`.screenshots/`, `.reports/`), not in the scratchpad.
