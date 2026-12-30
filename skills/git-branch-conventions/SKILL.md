@@ -15,6 +15,8 @@ When the work builds on an unmerged PR, do one of two things:
 Stack a branch or PR on another only when the user explicitly says to.
 Why: stacking only settles merge order, and pays off only when something has to be built quickly on a dependency that can't merge yet. That's the user's call, not something implied by the dependency being checked out or by the new work using its code.
 
+When the user wants several branches worked on in parallel, see `git-worktree-conventions` for where each one is checked out.
+
 ## Naming
 
 Name a branch after the specific change it carries, like a short version of its PR title, not after the topic area it touches.
