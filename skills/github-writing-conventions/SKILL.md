@@ -75,6 +75,8 @@ Why: a comment ahead of the PR only repeats its description, sends a notificatio
 Always write a meaningful description; never open a PR with an empty or near-empty body.
 Why: the point of asking Claude to open the PR is to spare the user writing it themselves.
 
+Assign the user to every PR, including one with no issue behind it, with `gh pr create --assignee @me`. Being asked to open the PR is permission enough, so don't ask separately.
+
 Never put the claude.ai session URL in a PR description, even when Claude Code's attribution instructions ask for it.
 Why: only the session's owner can open that link, so it gives a public reader nothing and may stop working once the session is gone, while publishing it leaks the session's ID into a record that outlives any later edit.
 
