@@ -18,7 +18,7 @@ Why: skipping an update for a release is the user's call, but only once they kno
 
 Once the direct dependencies are current, refresh the lockfile with the package manager's in-range update — `pnpm update`, `cargo update`, or the ecosystem's equivalent — so transitive dependencies move to the newest versions their ranges allow without changing any declared range.
 Why: the check above covers only what's declared, and Dependabot bumps only direct dependencies, so a transitive one stays at whatever version was first locked until something depending on it is bumped.
-Wait until every direct bump, Dependabot's or manual, has merged; run before that, the update also raises the direct dependencies' ranges in the manifest, overlapping PRs Dependabot is about to open.
+Wait until every direct bump, Dependabot's or Bumpster's, has merged; run before that, the update also raises the direct dependencies' ranges in the manifest, overlapping PRs Dependabot is about to open.
 Open the refresh straight as a PR titled "Refresh the lockfile", without an issue first, on a branch named as `git-branch-conventions` describes for recurring work, and list in its body each transitive dependency whose version changed.
 
 ## Creating the Release

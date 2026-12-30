@@ -23,7 +23,7 @@ Why: it looks like a separate project, and `<project-name>-<n>` already means so
   charlie/       worktree for another branch
 ```
 
-- `alfa` holds the repo and is the source of truth for the project's main state. Keep it on the default branch and clean, and only ever pull it; never work in it.
+- `alfa` holds the repo and is the source of truth for the project's main state. Keep it on the default branch and clean, and only ever pull it; never work in it. The one exception is running `bumpster`, which needs the default branch: run it as `dependency-conventions` describes, then switch `alfa` back.
 - The others are kept for the long run, not removed when their branch is done.
   Why: their build caches and tool setup carry over to the next branch, while a new worktree starts empty, which can cost minutes on a project with a heavy build.
 
