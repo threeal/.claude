@@ -47,7 +47,10 @@ Suggest each split-out piece as its own issue and PR, saying whether it should l
 
 Give each PR exactly one issue that it closes, opened before the work starts. When work splits into several PRs, each gets its own issue; when the pieces all belong to one issue, they go in one PR instead. Small fixes and dependency bumps need no issue, and the user may allow a PR without one case by case.
 Why: an issue closed by several PRs is referenced by only one of them, so the rest land with no issue to read them against.
-Open the issues all up front or each right before its PR, whichever fits. When an existing issue is broader than the PR that closes it, the PR can still close it, or a narrower issue can replace it.
+Suggest opening every issue that's ready together, not one at a time. An issue is ready when what it describes is true of the current default branch; one that depends on a change still in a PR or not implemented yet waits until that change merges.
+Example: "Replace ESLint with Oxlint" and "Replace Prettier with Oxfmt" are ready together, since neither needs the other, while "Type-check through Oxlint" waits until Oxlint is merged.
+
+When an existing issue is broader than the PR that closes it, the PR can still close it, or a narrower issue can replace it.
 
 ## Issues
 

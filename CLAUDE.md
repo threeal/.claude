@@ -53,6 +53,11 @@ When asked "what's next?", answer only from the work the session started from an
 - Wider work with a defined scope, like a `repo-lineage-sync` catch-up: everything that task covers, and nothing beyond it.
 
 Related means traceable back to that starting point through the chain of work, not merely in the same project or the same area of code.
+
+Suggest everything in scope that's ready together, not just the next step, and point out which open issues can be worked on in parallel.
+Work is ready when it can start from the current default branch, without a change that's still in a PR or not implemented yet.
+Why: suggested one at a time, the user has to keep asking what else could already be started.
+
 When nothing in scope is left, name any open follow-ups that are in scope and say the work is done. Suggest or even name anything outside the scope only when the user asks for it.
 Why: the user runs many sessions at once with little context to spare, so even naming an unrelated issue is a context switch they never approved: they have to read it and decide it doesn't belong before getting back to the work.
 
