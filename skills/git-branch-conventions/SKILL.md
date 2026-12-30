@@ -1,7 +1,16 @@
 ---
 name: git-branch-conventions
-description: Choosing the base and the name for git branches. TRIGGER - about to start implementing a change meant for its own PR, create a branch with `git checkout -b`, `git switch -c`, or `git branch`, or otherwise pick a branch's base or name.
+description: Starting work on a git branch — assigning the issue it implements, and choosing the branch's base and name. TRIGGER - about to start implementing a change meant for its own PR, create a branch with `git checkout -b`, `git switch -c`, or `git branch`, or otherwise pick a branch's base or name.
 ---
+
+## Assigning the Issue
+
+When starting to implement an issue, assign the user to it with `gh issue edit <number> --add-assignee @me`. Being asked to implement it is permission enough, so don't ask separately.
+Why: the user runs several sessions at once, and the assignee is what shows on GitHub that an issue is taken before its PR exists.
+
+- Check the current assignees first. If there are any, even the user, another session or person may be working on the issue, so say so and ask before going on, unless this session made the assignment.
+- Never assign an issue only because it was opened or discussed.
+- If work stops without a PR, remove the assignment with `--remove-assignee @me`.
 
 ## Base
 
