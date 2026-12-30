@@ -13,13 +13,14 @@ Why: it looks like a separate project, and `<project-name>-<n>` already means so
 
 ## Layout
 
-`<project-name>` holds no git itself, only subfolders named after the NATO alphabet, in order:
+`<project-name>` holds no git itself, only worktrees in subfolders named after the NATO alphabet, in order, and any hidden directory of files for the user to open, shared by all the worktrees:
 
 ```
 <project-name>/
-  alfa/     main worktree, on the default branch
-  bravo/    worktree for another branch
-  charlie/  worktree for another branch
+  .screenshots/  files for the user to open, from every branch
+  alfa/          main worktree, on the default branch
+  bravo/         worktree for another branch
+  charlie/       worktree for another branch
 ```
 
 - `alfa` holds the repo and is the source of truth for the project's main state. Keep it on the default branch and clean, and only ever pull it; never work in it.
