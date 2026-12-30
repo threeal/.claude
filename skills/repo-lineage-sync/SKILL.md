@@ -35,7 +35,7 @@ Open an issue only when the parent had one for the change; otherwise go straight
 - When the parent's issue follows a change from further up the lineage, link the closest issue whose reasoning fits the child. Usually that's the issue where the change started, not the parent's: copy the parent's issue, including that link, and change only repo-specific details, like the current version in a quoted field. When the parent's issue adapts the change with reasoning the child shares, such as an argument that only holds for actions, link the parent's issue instead, and keep the child's to what's specific to it.
   Why: the link puts the reasoning the child relies on one click away. A parent's issue that's mostly a pointer to the ancestor's only adds a click before it, while one that adapts the change holds reasoning the child would otherwise have to restate, and still leads on to the ancestor's.
 - Where the parent's reasoning doesn't hold in the child — such as an argument that only makes sense for a template — write the child's own reasoning instead.
-- A version bump with no issue behind it, such as a runner image or tool version, gets a PR that links neither the parent's PR nor the ancestor's.
+- Leave version bumps to Dependabot and Bumpster, as `dependency-conventions` describes, instead of porting them by hand. A bump that neither covers, such as a runner image, gets a PR with no issue behind it that links neither the parent's PR nor the ancestor's.
   Why: a bump stands on its own in each repo, like a Dependabot PR, so a link to where it started leads to no reasoning to follow.
 
 Draft each issue in chat for review, and open it only once approved. Then implement each change on its own new branch made from the latest `main`, and stop there for review.

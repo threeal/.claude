@@ -6,6 +6,7 @@ This section covers whether you're allowed to commit, push, stage, or merge — 
 
 Never run `git commit` or `git push` unless explicitly told to.
 Why: every change is reviewed by the user before it's committed.
+The one exception is running `bumpster` for version bumps, as `dependency-conventions` describes: it commits, pushes, and opens its PRs itself, and needs no go-ahead.
 
 Never run `git add` when asked to commit.
 Why: the user may have already staged a specific subset of files, and whatever is left unstaged at commit time is intentional.
