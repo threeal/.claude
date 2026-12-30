@@ -83,6 +83,12 @@ Omit any `###` section with nothing in it.
 
 Write every entry except dependency bumps as a short bold label naming the change, an em dash, then a present-tense description of how things behave now and, when it isn't obvious, what that means for the reader.
 
+Describe what changed in the repo and what it means for someone using it, never what derived or child projects have to do to catch up, even in a template's breaking changes. The rest of the lineage process stays out too, as `github-writing-conventions` describes for issues and PRs.
+Why: a template's reader uses it or started a project from it, while keeping other repos in sync with it matters only to the maintainer.
+
+- Correct: `**Linting** — Oxlint replaces ESLint, so rules are now configured in its own config file.`
+- Incorrect: `**Linting** — Oxlint replaces ESLint, so projects following the template need to move their rules over.`
+
 Put a fixed defect under `Bug Fixes`, never `Improvements`, so a patch release shows what it fixed and a minor release shows whether it's worth upgrading for.
 
 List only shipped dependencies under `Dependency Updates`. Tooling changes that don't reach users — bundler, CI, lint rules, devDependency bumps — go under `Development Changes`, which never on its own warrants a release (see Deciding Whether to Release above).
